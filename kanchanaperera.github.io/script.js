@@ -438,3 +438,63 @@ serviceCards.forEach(card => {
 document.querySelectorAll('.animate-on-scroll').forEach(el => {
   el.style.transition = 'opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
 });
+
+// ===== CURSOR GLOW =====
+const cursorGlow = document.getElementById('cursor-glow');
+if (cursorGlow && window.matchMedia("(pointer: fine)").matches) {
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let glowX = mouseX;
+  let glowY = mouseY;
+  
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function animateGlow() {
+    glowX += (mouseX - glowX) * 0.1;
+    glowY += (mouseY - glowY) * 0.1;
+    cursorGlow.style.transform = `translate(calc(${glowX}px - 50%), calc(${glowY}px - 50%))`;
+    requestAnimationFrame(animateGlow);
+  }
+  animateGlow();
+  
+  // Fade glow on mousedown
+  window.addEventListener('mousedown', () => {
+    cursorGlow.style.opacity = '0.5';
+    cursorGlow.style.transform = `translate(calc(${glowX}px - 50%), calc(${glowY}px - 50%)) scale(0.9)`;
+  });
+  window.addEventListener('mouseup', () => {
+    cursorGlow.style.opacity = '1';
+    cursorGlow.style.transform = `translate(calc(${glowX}px - 50%), calc(${glowY}px - 50%)) scale(1)`;
+  });
+} else if (cursorGlow) {
+  cursorGlow.style.display = 'none'; // hide on mobile
+}
+
+// ===== SCROLL ELASTICITY & PARALLAX =====
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  
+  // Parallax elements
+  document.querySelectorAll('.parallax-element').forEach(el => {
+    const speed = el.getAttribute('data-speed') || 0.1;
+    el.style.transform = `translateY(${scrollY * speed}px)`;
+  });
+
+  // Top rubber band logic
+  if (scrollY <= 0) {
+    document.body.classList.add('at-top');
+  } else {
+    document.body.classList.remove('at-top');
+  }
+
+  // Bottom rubber band logic
+  if (scrollY >= maxScroll - 5) { // Add 5px buffer for subpixel rendering
+    document.body.classList.add('at-bottom');
+  } else {
+    document.body.classList.remove('at-bottom');
+  }
+});

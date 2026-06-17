@@ -1844,3 +1844,51 @@ ul {
     padding: 60px 0;
   }
 }
+
+/* ===== NEW ANIMATIONS ===== */
+
+/* Cursor Glow */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0; /* Behind content */
+  transition: opacity 0.3s ease;
+  mix-blend-mode: screen;
+}
+
+/* Parallax elements */
+.parallax-element {
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+/* Rubber band effect on scroll end (Footer) */
+html {
+  overscroll-behavior-y: none; /* We'll handle rubber-banding manually */
+}
+
+body.at-bottom .footer {
+  transform: translateY(-10px) scale(0.99);
+  transition: transform 0.4s cubic-bezier(0.25, 1.5, 0.5, 1);
+}
+
+body.at-top .navbar {
+  transform: translateY(10px);
+  transition: transform 0.4s cubic-bezier(0.25, 1.5, 0.5, 1);
+}
+
+/* Interactive elements hover scale */
+a, button, .service-card, .pricing-card, .project-card {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+a:active, button:active {
+  transform: scale(0.95) !important;
+}
