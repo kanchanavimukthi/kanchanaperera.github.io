@@ -146,6 +146,9 @@
       const geoData = await geoRes.json();
       const countryCode = geoData.country_code;
 
+      // Share with other scripts (translate.js)
+      window.__detectedCountry = countryCode;
+
       // If visitor is in Sri Lanka, no conversion needed
       if (!countryCode || countryCode === 'LK') return;
 
