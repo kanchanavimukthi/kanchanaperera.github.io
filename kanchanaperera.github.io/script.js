@@ -498,3 +498,24 @@ window.addEventListener('scroll', () => {
     document.body.classList.remove('at-bottom');
   }
 });
+
+// ===== THEME TOGGLE (DARK/LIGHT) =====
+const themeToggleBtn = document.getElementById('theme-toggle');
+if (themeToggleBtn) {
+  // Check local storage or system preference
+  const currentTheme = localStorage.getItem('theme');
+  if (currentTheme === 'light') {
+    document.body.classList.add('light-mode');
+  }
+
+  themeToggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    
+    // Save preference
+    if (document.body.classList.contains('light-mode')) {
+      localStorage.setItem('theme', 'light');
+    } else {
+      localStorage.setItem('theme', 'dark');
+    }
+  });
+}
