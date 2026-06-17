@@ -1960,3 +1960,198 @@ body.light-mode .theme-toggle .moon-icon {
 body.light-mode .theme-toggle .sun-icon {
   display: block !important;
 }
+
+/* ===== PREMIUM FX STYLES ===== */
+
+/* Custom Context Menu */
+.custom-context-menu {
+  position: fixed;
+  z-index: 10000;
+  width: 220px;
+  background: rgba(15, 23, 32, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(129, 140, 248, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  padding: 8px;
+  display: none;
+  opacity: 0;
+  transform: scale(0.95);
+  transform-origin: top left;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.custom-context-menu.active {
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.context-header {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 4px;
+}
+
+.context-list li {
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  cursor: pointer;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.context-list li:hover:not(.ctx-disabled) {
+  background: rgba(129, 140, 248, 0.15);
+  color: #fff;
+}
+
+.context-list .ctx-disabled {
+  color: #64748b;
+  cursor: not-allowed;
+  font-size: 0.75rem;
+}
+
+.ctx-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.05);
+  margin: 4px 0;
+}
+
+/* Terminal Easter Egg */
+.hacker-terminal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 80vw;
+  max-width: 800px;
+  height: 60vh;
+  background: rgba(10, 10, 12, 0.98);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  border-radius: 8px;
+  box-shadow: 0 0 50px rgba(34, 197, 94, 0.15);
+  z-index: 10001;
+  display: none;
+  opacity: 0;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.hacker-terminal.active {
+  display: flex;
+  animation: terminalBoot 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes terminalBoot {
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.terminal-header {
+  background: #1a1a1a;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.terminal-buttons span {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.terminal-buttons span:nth-child(1) { background: #ff5f56; }
+.terminal-buttons span:nth-child(2) { background: #ffbd2e; }
+.terminal-buttons span:nth-child(3) { background: #27c93f; }
+
+.terminal-title {
+  color: #888;
+  font-size: 0.85rem;
+  margin-left: 16px;
+}
+
+.terminal-body {
+  padding: 20px;
+  color: #22c55e;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Exit Popup */
+.exit-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.exit-popup-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.exit-popup {
+  background: var(--bg-card);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  max-width: 450px;
+  text-align: center;
+  transform: translateY(20px);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(129, 140, 248, 0.1);
+  position: relative;
+}
+
+.exit-popup-overlay.active .exit-popup {
+  transform: translateY(0);
+}
+
+.exit-popup h3 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.exit-popup p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+.exit-popup-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.exit-popup-close:hover {
+  color: var(--text-primary);
+}
