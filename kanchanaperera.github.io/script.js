@@ -323,7 +323,6 @@ function initAdvancedNav() {
 
 // Call inside DOMContentLoaded
 document.addEventListener('DOMContentLoaded', () => {
-  updateVisitorCount();
   initSkillsOrbit();
   initAdvancedNav();
 });
